@@ -1,9 +1,23 @@
 # Rolebook skills
 
-Generated distribution mirror for Rolebook agent skills and plugins.
+Skills that teach your coding agent to add Rolebook authorization and sharing to an app the right way.
 
-Source lives in [`rolebook-authz/rolebook/skills`](https://github.com/rolebook-authz/rolebook/tree/main/skills).
+```sh
+# Every detected agent tool. plugins@1.3.6
+npx plugins@1.3.6 add rolebook-authz/rolebook-skills
+npx plugins@1.3.6 add rolebook-authz/rolebook-skills --target claude-code   # one tool: claude-code, cursor, codex, grok, kimi, github-copilot, vscode
+npx plugins@1.3.6 discover rolebook-authz/rolebook-skills                   # dry run
 
-The verified plugin and skill bundle is published here automatically alongside the first npm release of `@rolebook/core` (the release pipeline refuses to publish skills referencing unpublished npm packages).
+# Skills only, into the current project (add -g for every project). skills@1.7.4, Node 22.20+
+npx skills@1.7.4 add rolebook-authz/rolebook-skills
+npx skills@1.7.4 add rolebook-authz/rolebook-skills --skill rolebook-setup -a claude-code
+```
 
-Docs: <https://rolebook.dev/agents>
+Claude Code without either CLI:
+
+```text
+/plugin marketplace add rolebook-authz/rolebook-skills
+/plugin install rolebook@rolebook
+```
+
+Docs: https://rolebook.dev/agents

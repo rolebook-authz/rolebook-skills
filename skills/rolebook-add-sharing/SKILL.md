@@ -1,6 +1,6 @@
 ---
 name: rolebook-add-sharing
-description: "Makes one resource type shareable with Rolebook Sharing: owners, members with roles, invitations to existing users, access that ends on a date, listing what a user can access, and the database tables and server routes it needs. Use when the user wants people to share a project, folder, document, or other record with colleagues, invite a user, transfer ownership, give access until a date, or list the records a user can access."
+description: "Makes one resource type shareable with Rolebook Sharing: owners, members with roles, invitations to existing users, access that ends on a date, listing what a user can access, and the database tables and server routes it needs. Use when the user wants to share a project, folder, document, or other record, run independently administered groups in one tenant, invite a user, transfer ownership, give access until a date, or list the records a user can access."
 license: Apache-2.0
 compatibility: "TypeScript apps using Rolebook with a supported storage adapter (Node 24+ or Bun 1.4+)."
 ---
@@ -16,22 +16,23 @@ This skill is written for these package versions.
 | Package | Supported versions | Needed for |
 | --- | --- | --- |
 | `@rolebook/core` | `>=1.0.0 <2.0.0` | Always |
-| `@rolebook/sharing` | `>=1.0.0 <2.0.0` | Always |
-| `@rolebook/sharing-postgres` | `>=1.0.0 <2.0.0` | PostgreSQL storage |
-| `@rolebook/sharing-sqlite` | `>=1.0.0 <2.0.0` | SQLite storage |
-| `@rolebook/sharing-better-auth` | `>=1.0.0 <2.0.0` | Better Auth identity |
-| `@rolebook/sharing-clerk` | `>=1.0.0 <2.0.0` | Clerk identity |
-| `@rolebook/sharing-workos` | `>=1.0.0 <2.0.0` | WorkOS identity |
-| `@rolebook/teams` | `>=1.0.0 <2.0.0` | Teams |
+| `@rolebook/sharing` | `>=2.0.0 <3.0.0` | Always |
+| `@rolebook/sharing-postgres` | `>=1.2.0 <2.0.0` | PostgreSQL storage |
+| `@rolebook/sharing-sqlite` | `>=1.2.0 <2.0.0` | SQLite storage |
+| `@rolebook/better-auth` | `>=1.2.0 <2.0.0` | Better Auth session binding or plugin |
+| `@rolebook/sharing-better-auth` | `>=1.1.0 <2.0.0` | Better Auth identity |
+| `@rolebook/sharing-clerk` | `>=1.1.0 <2.0.0` | Clerk identity |
+| `@rolebook/sharing-workos` | `>=1.1.0 <2.0.0` | WorkOS identity |
+| `@rolebook/teams` | `>=1.1.0 <2.0.0` | Teams |
 
 1. Read the app's `package.json` and its lockfile. For each package above that the app uses, find
    the installed version in the lockfile or in `node_modules/<package>/package.json`.
 2. Before you use a part of this skill, check its package. If the installed version is outside the
    supported range, stop. Tell the user the package, the installed version and the supported
    range. Do not upgrade or downgrade without their yes.
-3. Do not install a missing package from the npm registry. Rolebook is not on npm yet, and the
-   npm package named `rolebook` is an unrelated project. If a package you need is missing, stop
-   and ask the user where to install it from.
+3. For a missing dependency, use the app's package manager and the scoped npm package from
+   the table. Check the selected release and its peers first. The unscoped `rolebook` package
+   is unrelated. If no published release supports the requested feature, stop and say what is missing.
 4. Use only the APIs this skill and its `references/` show. If the task needs something they do not
    cover, say so and stop. Do not use an API you remember from elsewhere.
 5. Read `references/security-rules.md` before writing code. Every rule there applies.
@@ -41,6 +42,20 @@ This skill is written for these package versions.
 1. Confirm the app has a Rolebook policy file and server checks.
 2. If it does not, run `rolebook-setup` first and stop.
 3. Ask which one resource type this run covers.
+
+## Decide what a group represents
+
+If each club or community has its own admins, make each group a resource with its own memberships. Use a team principal only when the members should collectively receive access to another resource. A team cannot own a resource.
+
+
+For independently administered groups with local accounts on PostgreSQL, read `references/independent-groups.md` before choosing an owner or exposing any routes. Its membership and admission checks replace the generic write routes for that resource.
+
+
+
+## Choose who serves Better Auth routes
+
+If Better Auth supplies organization membership, choose who owns the endpoints first. For app-owned routes, continue below with the standalone `@rolebook/sharing-better-auth` identity adapter. For routes served by Better Auth itself, follow `references/better-auth-plugin.md` and skip the standalone module and route wiring.
+
 
 ## Pick the storage
 
@@ -57,18 +72,22 @@ Any other database: stop, and name the supported ones listed above.
 ## Pick the identity source
 
 
-If `better-auth` is a dependency, the identity source is Better Auth. Follow `references/identity.md#better-auth`.
+For individual accounts in PostgreSQL with no organizations, use the local account adapter in `references/identity.md#local-accounts`. Choose it even when a provider handles sign-in only. Use `@rolebook/sharing-postgres` 1.2.x with `@rolebook/sharing` 2.x. Before removing an account, follow [ownership handover](https://rolebook.dev/docs/recipes/owner-handover) and the deletion steps in `references/identity.md` while the owner can still act.
 
 
 
-If `@clerk/backend` is a dependency, the identity source is Clerk. Follow `references/identity.md#clerk`.
+If Better Auth supplies organization membership through `better-auth`, use Better Auth. Follow `references/identity.md#better-auth`.
 
 
 
-If `@workos-inc/node` is a dependency, the identity source is WorkOS. Follow `references/identity.md#workos`.
+If Clerk supplies organization membership through `@clerk/backend`, use Clerk. Follow `references/identity.md#clerk`.
 
 
-If none of these is a dependency, stop. A custom identity adapter is out of scope.
+
+If WorkOS supplies organization membership through `@workos-inc/node`, use WorkOS. Follow `references/identity.md#workos`.
+
+
+If none of these supported identity sources fits, stop. A custom identity adapter is out of scope.
 
 
 If the user asks for teams and those teams come from Better Auth's organization teams, follow `references/teams-better-auth.md`.
@@ -131,7 +150,7 @@ Follow `references/routes.md`.
 
 ## Add the sharing routes
 
-Add the routes in `references/routes.md`: grant (optional end date), change role (set, keep, or clear the end date), remove, transfer ownership, invite, revoke an invitation, and accept. Every route the share dialog of `rolebook-add-screens` calls is here.
+Add the routes in `references/routes.md` that fit the application's admission and ownership rules. The reference covers grant (optional end date), change role (set, keep, or clear the end date), remove, transfer ownership, invite, revoke an invitation, and accept. Never expose a second route that skips a required application check.
 
 Add the list route (`listProjects`) only when the app already has a configuration that can read a consistent listing page:
 
@@ -140,7 +159,9 @@ Add the list route (`listProjects`) only when the app already has a configuratio
 3. Identity evidence: the storage adapter's `pageIdentity` names an identity adapter that resolves exclusively from a complete local projection, or an identity with an honest `resolvePagePrincipal` bracket.
 
 
-On PostgreSQL that executor is the checked `createPgExecutor` pool, with `text` tenant and id columns.
+On PostgreSQL use the checked executor from `createPgExecutor(pool)`. For local accounts, `local.adapterOptions` supplies both the eligibility and page identity evidence.
+
+Match `tenantSqlType` and `resourceSqlType` independently to the columns. Use `"text"` for `text` or `varchar` and `"uuid"` for native UUIDs. [Listing with UUID keys](https://rolebook.dev/docs/sharing/listing#postgresql-uuid-keys) uses `@rolebook/sharing` 2.x with `@rolebook/sharing-postgres` 1.2.x. Pass canonical lowercase, hyphenated UUIDs.
 
 
 
@@ -151,7 +172,7 @@ On SQLite that executor is the worker executor over a file-backed WAL database.
 `withTeams()` adds no identity evidence, and the team fences add no `readEligibleSubjects`.
 
 
-The identity adapters in `references/identity.md` supply no identity evidence, so with them every listing answers `AccessListingUnavailableError` (`identity_evidence_missing`). Building that evidence is a custom identity adapter, which is out of scope. If the app does not already have all three, do not add the list route: tell the user that listing needs page identity and eligibility evidence these adapters do not supply, point them to [listing identity](https://rolebook.dev/docs/sharing/listing#identity), and stop there for listing. When you do add it, it answers 503 with the `reason` for that error.
+The provider directory examples in `references/identity.md` lack page identity evidence. If any of the three requirements is missing, skip the list route and explain which [listing evidence](https://rolebook.dev/docs/sharing/listing#identity) the app needs. When added, the route answers 503 with the `reason` for `AccessListingUnavailableError`.
 
 ## Test it
 

@@ -16,15 +16,16 @@ This skill is written for these package versions.
 | Package | Supported versions | Needed for |
 | --- | --- | --- |
 | `@rolebook/core` | `>=1.0.0 <2.0.0` | Always |
+| `@rolebook/better-auth` | `>=1.2.0 <2.0.0` | Better Auth session binding or plugin |
 
 1. Read the app's `package.json` and its lockfile. For each package above that the app uses, find
    the installed version in the lockfile or in `node_modules/<package>/package.json`.
 2. Before you use a part of this skill, check its package. If the installed version is outside the
    supported range, stop. Tell the user the package, the installed version and the supported
    range. Do not upgrade or downgrade without their yes.
-3. Do not install a missing package from the npm registry. Rolebook is not on npm yet, and the
-   npm package named `rolebook` is an unrelated project. If a package you need is missing, stop
-   and ask the user where to install it from.
+3. For a missing dependency, use the app's package manager and the scoped npm package from
+   the table. Check the selected release and its peers first. The unscoped `rolebook` package
+   is unrelated. If no published release supports the requested feature, stop and say what is missing.
 4. Use only the APIs this skill and its `references/` show. If the task needs something they do not
    cover, say so and stop. Do not use an API you remember from elsewhere.
 5. Read `references/security-rules.md` before writing code. Every rule there applies.
@@ -89,6 +90,12 @@ export const policy = definePolicy({
 ```
 
 ## Load assignments
+
+
+If Better Auth supplies organization roles, use `createBetterAuthCoreBinding` from `@rolebook/better-auth/core` with the existing server `auth` and an explicit `roleMap`. This works with the existing database adapter, including Drizzle and Prisma. Keep the organization plugin and server-side sessions. Confirm the role mapping, call the returned loader with the request, return 401 for an undefined binding and pass a successful result to `authorizer.bind`. Continue at Load trusted resources.
+
+Check workspace access before fetching a row by workspace and id. Test a removed member and a valid member requesting a different tenant's record. A decision covers the loaded snapshot. Recheck mutable facts in the write transaction when the write depends on them. See the [Better Auth guide](https://rolebook.dev/docs/better-auth).
+
 
 1. If the app stores role assignments, map the rows with `references/assignments.md`.
 2. If roles come from the sign-in provider's organization roles, map them to workspace-scoped assignments only after the user confirms the mapping.

@@ -43,6 +43,10 @@ This skill is written for these package versions.
 
 Follow `references/checklist.md`. Take every item that is present, in order. Give each a verdict: pass, finding, or not applicable, with the evidence.
 
+## Review list endpoints
+
+For [authorized lists](https://rolebook.dev/docs/authorized-lists), check that each page reloads authority, preserves tenant boundaries and returns only approved fields. Compare list results and totals with independent point decisions. Check that relationship lookups distinguish a missing row from a stored null and that a failed query never returns partial data. See the [query testkit guide](https://rolebook.dev/docs/query-testkit).
+
 ## Report
 
 1. Make a table. Severity is `high` when someone can reach data they should not, `medium` when a fault fails open or leaks existence, and `low` for hygiene.

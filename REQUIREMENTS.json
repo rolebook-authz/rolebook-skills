@@ -1,5 +1,5 @@
 {
-	"bundle": "1.1.0",
+	"bundle": "1.2.0",
 	"mode": "release",
 	"skills": {
 		"rolebook-setup": {
@@ -67,7 +67,7 @@
 	"resolved": {
 		"@rolebook/core": {
 			"lowest": "1.0.0",
-			"highest": "1.0.0"
+			"highest": "1.1.0"
 		},
 		"@rolebook/sharing": {
 			"lowest": "2.0.0",

@@ -1,5 +1,5 @@
 {
-	"bundle": "1.2.0",
+	"bundle": "1.2.1",
 	"mode": "release",
 	"skills": {
 		"rolebook-setup": {
@@ -79,11 +79,11 @@
 		},
 		"@rolebook/sharing-sqlite": {
 			"lowest": "1.2.0",
-			"highest": "1.2.0"
+			"highest": "1.2.1"
 		},
 		"@rolebook/better-auth": {
 			"lowest": "1.2.0",
-			"highest": "1.2.0"
+			"highest": "1.2.1"
 		},
 		"@rolebook/sharing-better-auth": {
 			"lowest": "1.1.0",

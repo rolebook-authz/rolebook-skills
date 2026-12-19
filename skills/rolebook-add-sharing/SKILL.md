@@ -18,12 +18,16 @@ This skill is written for these package versions.
 | `@rolebook/core` | `>=1.0.0 <2.0.0` | Always |
 | `@rolebook/sharing` | `>=2.0.0 <3.0.0` | Always |
 | `@rolebook/sharing-postgres` | `>=1.2.0 <2.0.0` | PostgreSQL storage |
-| `@rolebook/sharing-sqlite` | `>=1.2.0 <2.0.0` | SQLite storage |
+| `@rolebook/sharing-sqlite` | `>=2.0.0 <3.0.0` | SQLite storage |
 | `@rolebook/better-auth` | `>=1.2.0 <2.0.0` | Better Auth session binding or plugin |
 | `@rolebook/sharing-better-auth` | `>=1.1.0 <2.0.0` | Better Auth identity |
 | `@rolebook/sharing-clerk` | `>=1.1.0 <2.0.0` | Clerk identity |
 | `@rolebook/sharing-workos` | `>=1.1.0 <2.0.0` | WorkOS identity |
 | `@rolebook/teams` | `>=1.1.0 <2.0.0` | Teams |
+
+When using SQLite, also check these ranges for any companions the app uses. Stop if a version is outside its range.
+
+`@rolebook/better-auth` `>=1.3.0 <2.0.0`, `@rolebook/sharing-clerk` `>=1.2.0 <2.0.0`, `@rolebook/sharing-workos` `>=1.2.0 <2.0.0`, `@rolebook/teams` `>=1.2.0 <2.0.0`.
 
 1. Read the app's `package.json` and its lockfile. For each package above that the app uses, find
    the installed version in the lockfile or in `node_modules/<package>/package.json`.
@@ -98,7 +102,7 @@ If the user asks for teams and those teams live in the app's own tables, follow 
 
 
 
-If the user asks for teams with SQLite storage, stop. Teams are not supported on SQLite.
+If the user asks for teams with SQLite storage, stop before wiring membership. SQLite team directories exist, but this skill has no SQLite team fences. The application must supply transaction-local eligibility and fact checks. See the [Teams guide](https://rolebook.dev/docs/teams).
 
 
 ## Extend the policy

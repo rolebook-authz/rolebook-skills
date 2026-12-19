@@ -1,6 +1,8 @@
 
 # SQLite
 
+Use the example below when the application also uses bun:sqlite or runs separately. Within one process, always use the same SQLite library instance for one file. Use separate connections through that instance.
+
 The policy store and its fence live in the same database file as the sharing tables. Build both with the same `tablePrefix` (the default is `rolebook`, independent of `sharingTablePrefix`). The fence runs inside each mutation transaction and reads only through that transaction.
 
 `applyPolicyStoreMigrations()` runs every policy-store statement in one `BEGIN IMMEDIATE` transaction and then fails closed if a column or index drifted. Run it with the sharing migrations on every deploy.
@@ -8,7 +10,6 @@ The policy store and its fence live in the same database file as the sharing tab
 This is the adapter from `rolebook-add-sharing` with `fencePolicy` added, plus the store.
 
 ```ts file=authz/storage-sqlite.ts
-import { Database } from "bun:sqlite";
 import {
 	applyPolicyStoreMigrations,
 	applyResourceSharingMigrations,
@@ -20,9 +21,9 @@ import {
 import { createBunSqliteExecutor } from "@rolebook/sharing-sqlite/bun";
 import { trustedResource } from "@rolebook/core";
 
-const database = new Database(process.env.DATABASE_PATH ?? "app.db");
-database.run("PRAGMA journal_mode = WAL");
-export const sqliteExecutor = createBunSqliteExecutor(database);
+// Rolebook opens the file itself, on a connection only it uses (WAL, foreign keys on). Never
+// share a connection with it: the application opens its own for its own statements.
+export const sqliteExecutor = createBunSqliteExecutor(process.env.DATABASE_PATH ?? "app.db");
 
 const projectResource = {
 	resourceType: "project",

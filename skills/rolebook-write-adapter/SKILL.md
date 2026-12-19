@@ -19,7 +19,7 @@ This skill is written for these package versions.
 | `@rolebook/sharing` | `>=2.0.0 <3.0.0` | Always |
 | `@rolebook/sharing-testkit` | `>=1.2.0 <2.0.0` | Always |
 | `@rolebook/sharing-postgres` | `>=1.2.0 <2.0.0` | PostgreSQL storage |
-| `@rolebook/sharing-sqlite` | `>=1.2.0 <2.0.0` | SQLite storage |
+| `@rolebook/sharing-sqlite` | `>=2.0.0 <3.0.0` | SQLite storage |
 
 1. Read the app's `package.json` and its lockfile. For each package above that the app uses, find
    the installed version in the lockfile or in `node_modules/<package>/package.json`.

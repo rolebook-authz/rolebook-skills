@@ -1,12 +1,13 @@
 
 # SQLite
 
-WAL is required. The bun executor turns foreign keys on. `createLibsqlExecutor()` from `@rolebook/sharing-sqlite/libsql` takes `file:` URLs only. `sharingTablePrefix` is lowercase and unique. Change a resource key only through `resourceMovedInTransaction()`.
+Use a file-backed WAL database. Within one process, open the file through one SQLite library instance only. Mixing libraries can leave reads stale. If the application uses better-sqlite3 or node:sqlite, use the [matching factory](https://rolebook.dev/docs/sharing-sqlite#the-factory-form) on a fresh connection, or run the other library in a separate process.
+
+Give the bun executor a path, as below: Rolebook opens its own connection (WAL, foreign keys on) and only it uses that connection. The application opens a second connection to the same file for its own statements and retries a write that fails with `SQLITE_BUSY`; rows that must commit with sharing rows go through `withImmediateTransaction()` or `withLifecycleTransaction()`. Passing a connection object throws `SqliteExecutorSourceError`. `createLibsqlExecutor(() => createClient({ url: "file:/srv/app/data/app.db" }))` from `@rolebook/sharing-sqlite/libsql` takes a function that creates a client only the executor uses (a client object throws `SqliteExecutorSourceError`), and requires `@libsql/client` 0.17.x with a local file. Use an absolute file URL. A relative path can select another database if the process changes its working directory before a reconnect. Avoid `:memory:` and `file::memory:`. The executor refuses them because a transaction can leave the next connection with an empty database. `sharingTablePrefix` is lowercase and unique. Change a resource key only through `resourceMovedInTransaction()`.
 
 Create the row and its owner in one transaction with `initializeResourceInTransaction()` inside `withImmediateTransaction()`. Backfill existing records with a one-off script that calls `initializeResource()` per record with its current owner, and run that script only after the user confirms. Route deletes and moves through `withLifecycleTransaction()` with `resourceDeletedInTransaction()` or `resourceMovedInTransaction()`.
 
 ```ts file=authz/storage-sqlite.ts
-import { Database } from "bun:sqlite";
 import {
 	applyResourceSharingMigrations,
 	createSqliteMembershipEligibilityFence,
@@ -15,9 +16,9 @@ import {
 import { createBunSqliteExecutor } from "@rolebook/sharing-sqlite/bun";
 import { trustedResource } from "@rolebook/core";
 
-const database = new Database(process.env.DATABASE_PATH ?? "app.db");
-database.run("PRAGMA journal_mode = WAL");
-export const sqliteExecutor = createBunSqliteExecutor(database); // also turns foreign keys on
+// Rolebook opens the file itself, on a connection only it uses (WAL, foreign keys on). Never
+// share a connection with it: the application opens its own for its own statements.
+export const sqliteExecutor = createBunSqliteExecutor(process.env.DATABASE_PATH ?? "app.db");
 
 const projectResource = {
 	resourceType: "project",

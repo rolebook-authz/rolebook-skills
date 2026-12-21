@@ -52,13 +52,15 @@ When using SQLite, also check these ranges for any companions the app uses. Stop
 If each club or community has its own admins, make each group a resource with its own memberships. Use a team principal only when the members should collectively receive access to another resource. A team cannot own a resource.
 
 
+For Clerk or Better Auth without organizations on PostgreSQL, check that the CLI supports `--accounts individual` and the adapter exports `createPostgresAccountIdentity`. Follow the [individual account recipe](https://rolebook.dev/docs/recipes/individual-accounts). Keep one server-configured namespace per app and sign-in deployment. Use the verified user ID from the session, never the session ID. Provision accounts explicitly. Require `@rolebook/sharing-postgres` >=1.3.0 and `@rolebook/sharing` >=2.0.1. For Better Auth, add the generated `accountSession` plugin to the instance handling sign-in. Never use a custom session projection for the actor. Skip the organization adapters.
+
 For independently administered groups with local accounts on PostgreSQL, read `references/independent-groups.md` before choosing an owner or exposing any routes. Its membership and admission checks replace the generic write routes for that resource.
 
 
 
 ## Choose who serves Better Auth routes
 
-If Better Auth supplies organization membership, choose who owns the endpoints first. For app-owned routes, continue below with the standalone `@rolebook/sharing-better-auth` identity adapter. For routes served by Better Auth itself, follow `references/better-auth-plugin.md` and skip the standalone module and route wiring.
+For a fixed tenant or application membership table on built-in Better Auth storage, follow the application tenancy section of `references/better-auth-plugin.md`. If Better Auth supplies organization membership, choose who owns the endpoints first. For app-owned routes, continue below with the standalone `@rolebook/sharing-better-auth` identity adapter. For routes served by Better Auth itself, follow `references/better-auth-plugin.md` and skip the standalone module and route wiring.
 
 
 ## Pick the storage
@@ -76,7 +78,7 @@ Any other database: stop, and name the supported ones listed above.
 ## Pick the identity source
 
 
-For individual accounts in PostgreSQL with no organizations, use the local account adapter in `references/identity.md#local-accounts`. Choose it even when a provider handles sign-in only. Use `@rolebook/sharing-postgres` 1.2.x with `@rolebook/sharing` 2.x. Before removing an account, follow [ownership handover](https://rolebook.dev/docs/recipes/owner-handover) and the deletion steps in `references/identity.md` while the owner can still act.
+For other local accounts in PostgreSQL without a Clerk or Better Auth individual account setup, use the local account adapter in `references/identity.md#local-accounts`. This generic path also covers other providers that handle sign-in only. Use `@rolebook/sharing-postgres` 1.2.x with `@rolebook/sharing` 2.x. Before removing an account, follow [ownership handover](https://rolebook.dev/docs/recipes/owner-handover) and the deletion steps in `references/identity.md` while the owner can still act.
 
 
 
@@ -165,7 +167,7 @@ Add the list route (`listProjects`) only when the app already has a configuratio
 
 On PostgreSQL use the checked executor from `createPgExecutor(pool)`. For local accounts, `local.adapterOptions` supplies both the eligibility and page identity evidence.
 
-Match `tenantSqlType` and `resourceSqlType` independently to the columns. Use `"text"` for `text` or `varchar` and `"uuid"` for native UUIDs. [Listing with UUID keys](https://rolebook.dev/docs/sharing/listing#postgresql-uuid-keys) uses `@rolebook/sharing` 2.x with `@rolebook/sharing-postgres` 1.2.x. Pass canonical lowercase, hyphenated UUIDs.
+Match `tenantSqlType` and `resourceSqlType` independently to the columns. Use `"text"` for `text` or `varchar` and `"uuid"` for native UUIDs. For the generic adapter, [listing with UUID keys](https://rolebook.dev/docs/sharing/listing#postgresql-uuid-keys) uses `@rolebook/sharing` 2.x with `@rolebook/sharing-postgres` 1.2.x. Pass canonical lowercase, hyphenated UUIDs.
 
 
 

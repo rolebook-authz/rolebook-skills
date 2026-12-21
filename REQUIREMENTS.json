@@ -1,5 +1,5 @@
 {
-	"bundle": "1.3.1",
+	"bundle": "1.4.0",
 	"mode": "release",
 	"skills": {
 		"rolebook-setup": {
@@ -77,19 +77,19 @@
 		},
 		"@rolebook/sharing": {
 			"lowest": "2.0.0",
-			"highest": "2.0.0"
+			"highest": "2.0.1"
 		},
 		"@rolebook/sharing-postgres": {
 			"lowest": "1.2.0",
-			"highest": "1.2.0"
+			"highest": "1.3.0"
 		},
 		"@rolebook/sharing-sqlite": {
 			"lowest": "2.0.0",
-			"highest": "2.0.0"
+			"highest": "2.0.1"
 		},
 		"@rolebook/better-auth": {
 			"lowest": "1.2.0",
-			"highest": "1.3.0"
+			"highest": "1.4.0"
 		},
 		"@rolebook/sharing-better-auth": {
 			"lowest": "1.1.0",

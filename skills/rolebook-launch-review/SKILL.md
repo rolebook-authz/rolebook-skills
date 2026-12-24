@@ -17,7 +17,7 @@ This skill is written for these package versions.
 | --- | --- | --- |
 | `@rolebook/core` | `>=1.0.0 <2.0.0` | Always |
 | `@rolebook/sharing` | `>=2.0.0 <3.0.0` | Sharing |
-| `@rolebook/sharing-postgres` | `>=1.2.0 <2.0.0` | PostgreSQL storage |
+| `@rolebook/sharing-postgres` | `>=1.3.1 <2.0.0` | PostgreSQL storage |
 | `@rolebook/sharing-sqlite` | `>=2.0.0 <3.0.0` | SQLite storage |
 | `@rolebook/sharing-better-auth` | `>=1.1.0 <2.0.0` | Better Auth identity |
 | `@rolebook/server` | `>=1.2.0 <2.0.0` | HTTP server |

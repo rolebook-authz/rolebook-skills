@@ -17,7 +17,7 @@ This skill is written for these package versions.
 | --- | --- | --- |
 | `@rolebook/core` | `>=1.0.0 <2.0.0` | Always |
 | `@rolebook/sharing` | `>=2.0.0 <3.0.0` | Always |
-| `@rolebook/sharing-postgres` | `>=1.2.0 <2.0.0` | PostgreSQL storage |
+| `@rolebook/sharing-postgres` | `>=1.3.1 <2.0.0` | PostgreSQL storage |
 | `@rolebook/sharing-sqlite` | `>=2.0.0 <3.0.0` | SQLite storage |
 
 1. Read the app's `package.json` and its lockfile. For each package above that the app uses, find

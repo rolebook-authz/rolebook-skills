@@ -1,5 +1,5 @@
 {
-	"bundle": "1.4.1",
+	"bundle": "1.5.0",
 	"mode": "release",
 	"skills": {
 		"rolebook-setup": {
@@ -9,7 +9,7 @@
 		"rolebook-add-sharing": {
 			"@rolebook/core": ">=1.0.0 <2.0.0",
 			"@rolebook/sharing": ">=2.0.0 <3.0.0",
-			"@rolebook/sharing-postgres": ">=1.2.0 <2.0.0",
+			"@rolebook/sharing-postgres": ">=1.3.1 <2.0.0",
 			"@rolebook/sharing-sqlite": ">=2.0.0 <3.0.0",
 			"@rolebook/better-auth": ">=1.2.0 <2.0.0",
 			"@rolebook/sharing-better-auth": ">=1.1.0 <2.0.0",
@@ -32,7 +32,7 @@
 		"rolebook-launch-review": {
 			"@rolebook/core": ">=1.0.0 <2.0.0",
 			"@rolebook/sharing": ">=2.0.0 <3.0.0",
-			"@rolebook/sharing-postgres": ">=1.2.0 <2.0.0",
+			"@rolebook/sharing-postgres": ">=1.3.1 <2.0.0",
 			"@rolebook/sharing-sqlite": ">=2.0.0 <3.0.0",
 			"@rolebook/sharing-better-auth": ">=1.1.0 <2.0.0",
 			"@rolebook/server": ">=1.2.0 <2.0.0"
@@ -47,20 +47,20 @@
 		"rolebook-custom-roles": {
 			"@rolebook/core": ">=1.0.0 <2.0.0",
 			"@rolebook/sharing": ">=2.0.0 <3.0.0",
-			"@rolebook/sharing-postgres": ">=1.2.0 <2.0.0",
+			"@rolebook/sharing-postgres": ">=1.3.1 <2.0.0",
 			"@rolebook/sharing-sqlite": ">=2.0.0 <3.0.0"
 		},
 		"rolebook-operate-sharing": {
 			"@rolebook/core": ">=1.0.0 <2.0.0",
 			"@rolebook/sharing": ">=2.0.0 <3.0.0",
-			"@rolebook/sharing-postgres": ">=1.2.0 <2.0.0",
+			"@rolebook/sharing-postgres": ">=1.3.1 <2.0.0",
 			"@rolebook/sharing-sqlite": ">=2.0.0 <3.0.0"
 		},
 		"rolebook-write-adapter": {
 			"@rolebook/core": ">=1.0.0 <2.0.0",
 			"@rolebook/sharing": ">=2.0.0 <3.0.0",
 			"@rolebook/sharing-testkit": ">=1.2.0 <2.0.0",
-			"@rolebook/sharing-postgres": ">=1.2.0 <2.0.0",
+			"@rolebook/sharing-postgres": ">=1.3.1 <2.0.0",
 			"@rolebook/sharing-sqlite": ">=2.0.0 <3.0.0"
 		}
 	},
@@ -73,23 +73,23 @@
 	"resolved": {
 		"@rolebook/core": {
 			"lowest": "1.0.0",
-			"highest": "1.2.0"
+			"highest": "1.3.0"
 		},
 		"@rolebook/sharing": {
 			"lowest": "2.0.0",
-			"highest": "2.0.2"
+			"highest": "2.1.0"
 		},
 		"@rolebook/sharing-postgres": {
-			"lowest": "1.2.0",
-			"highest": "1.3.1"
+			"lowest": "1.3.1",
+			"highest": "1.4.0"
 		},
 		"@rolebook/sharing-sqlite": {
 			"lowest": "2.0.0",
-			"highest": "2.0.2"
+			"highest": "2.0.3"
 		},
 		"@rolebook/better-auth": {
 			"lowest": "1.2.0",
-			"highest": "1.4.0"
+			"highest": "1.5.0"
 		},
 		"@rolebook/sharing-better-auth": {
 			"lowest": "1.1.0",
@@ -97,27 +97,27 @@
 		},
 		"@rolebook/sharing-clerk": {
 			"lowest": "1.1.0",
-			"highest": "1.2.0"
+			"highest": "1.2.1"
 		},
 		"@rolebook/sharing-workos": {
 			"lowest": "1.1.0",
-			"highest": "1.2.0"
+			"highest": "1.2.1"
 		},
 		"@rolebook/teams": {
 			"lowest": "1.1.0",
-			"highest": "1.2.0"
+			"highest": "1.3.0"
 		},
 		"@rolebook/http": {
 			"lowest": "1.2.0",
-			"highest": "1.2.0"
+			"highest": "1.2.1"
 		},
 		"@rolebook/server": {
 			"lowest": "1.2.0",
-			"highest": "1.2.0"
+			"highest": "1.3.0"
 		},
 		"@rolebook/client": {
 			"lowest": "1.2.0",
-			"highest": "1.2.0"
+			"highest": "1.2.1"
 		},
 		"@rolebook/sharing-testkit": {
 			"lowest": "1.2.0",
